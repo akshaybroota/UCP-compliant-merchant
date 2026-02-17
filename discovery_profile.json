@@ -1,0 +1,54 @@
+{
+  "version": "2026-01-23",
+  "merchant": {
+    "name": "Harry's Book Store",
+    "description": "Your neighborhood online bookstore. Fiction, non-fiction, and children's books at great prices.",
+    "url": "https://harrys-bookstore-us3xiidh7q-uc.a.run.app"
+  },
+  "services": [
+    {
+      "type": "dev.ucp.shopping",
+      "transport": "REST",
+      "capabilities": [
+        {
+          "type": "dev.ucp.shopping.checkout",
+          "version": "2026-01-23",
+          "endpoints": {
+            "create": "/checkout-sessions",
+            "read": "/checkout-sessions/{id}",
+            "update": "/checkout-sessions/{id}",
+            "complete": "/checkout-sessions/{id}/complete",
+            "cancel": "/checkout-sessions/{id}/cancel"
+          }
+        },
+        {
+          "type": "dev.ucp.shopping.fulfillment",
+          "version": "2026-01-23",
+          "config": {
+            "supported_methods": ["shipping"],
+            "shipping": {
+              "flat_rate": true,
+              "domestic_only": true
+            }
+          }
+        },
+        {
+          "type": "dev.ucp.shopping.order",
+          "version": "2026-01-23",
+          "endpoints": {
+            "read": "/orders/{id}"
+          }
+        }
+      ]
+    }
+  ],
+  "payment": {
+    "handlers": [
+      {
+        "id": "mock_payment",
+        "type": "mock",
+        "supported_methods": ["card"]
+      }
+    ]
+  }
+}
